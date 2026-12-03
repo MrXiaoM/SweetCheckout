@@ -112,10 +112,10 @@ public class TradeDatabase extends AbstractPluginHolder implements IDatabase {
     public Book generateBook(OfflinePlayer player) {
         LogBookManager bookManager = LogBookManager.inst();
         ShopManager shopManager = ShopManager.inst();
-        Book.Builder builder = Book.builder();
         // 高版本有字数限制，反正玩家看不见标题，就不搞花里胡哨的了
-        builder.title(Component.text("logs"));
-        builder.author(Component.text("SweetCheckout"));
+        Component title = Component.text("logs");
+        Component author = Component.text("SweetCheckout");
+        List<Component> pages = new ArrayList<>();
         List<Log> logs = get(player, 600);
         TextComponent.Builder page = Component.text();
         page.append(bookManager.header(player)); // 添加页面头部
@@ -123,7 +123,7 @@ public class TradeDatabase extends AbstractPluginHolder implements IDatabase {
             if (j >= 12) { // 如果已经往这一页添加了 12 条
                 j = 0;
                 // 切换下一页，并添加页面头部
-                builder.addPage(page.build());
+                pages.add(page.build());
                 page = Component.text();
                 page.append(bookManager.header(player));
             }
@@ -132,8 +132,8 @@ public class TradeDatabase extends AbstractPluginHolder implements IDatabase {
             page.append(bookManager.generateLine(shopManager, log, player));
         }
         // 将最后一页添加到页面
-        builder.addPage(page.build());
-        return builder.build();
+        pages.add(page.build());
+        return Book.book(title, author, pages);
     }
 
     public List<Log> get(String startDate, String endDate) {
