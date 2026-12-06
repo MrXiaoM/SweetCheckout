@@ -1,6 +1,6 @@
 buildscript {
     repositories.mavenCentral()
-    dependencies.classpath("top.mrxiaom:LibrariesResolver-Gradle:1.8.1")
+    dependencies.classpath("top.mrxiaom:LibrariesResolver-Gradle:1.8.3")
 }
 allprojects {
     val pluginBase = top.mrxiaom.gradle.LibraryHelper(project)
